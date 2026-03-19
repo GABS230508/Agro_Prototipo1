@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/login.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  
+  <title>Login</title>
+ 
+</head>
+<body>
+
+    <div id="container">
+
+
+  <div class="card">
+    <h1>Login</h1>
+
+    <button id="googleLogin" class="google">Entrar com Google</button>
+    <button id="facebookLogin" class="secundario">Entrar com Facebook</button>
+
+    <h2>Criar conta com email</h2>
+    <input type="email" id="email" placeholder="Seu email">
+    <input type="password" id="password" placeholder="Sua senha">
+    <button id="emailRegister">Cadastrar</button>
+    <button id="emailLogin">Entrar com email</button>
+
+    <p id="status"></p>
+
+    <a href="index.html">Voltar</a>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      FacebookAuthProvider,
+      signInWithPopup,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "agro-23705.firebaseapp.com",
+      projectId: "agro-23705",
+      appId: "SEU_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const googleProvider = new GoogleAuthProvider();
+    const facebookProvider = new FacebookAuthProvider();
+    const status = document.getElementById("status");
+
+    document.getElementById("googleLogin").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        window.location.href = "home.html";
+      } catch (e) {
+        status.textContent = "Erro no login Google: " + e.message;
+      }
+    });
+
+    document.getElementById("facebookLogin").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, facebookProvider);
+        window.location.href = "home.html";
+      } catch (e) {
+        status.textContent = "Erro no login Facebook: " + e.message;
+      }
+    });
+
+    document.getElementById("emailRegister").addEventListener("click", async () => {
+      try {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        await createUserWithEmailAndPassword(auth, email, password);
+        window.location.href = "home.html";
+      } catch (e) {
+        status.textContent = "Erro ao cadastrar: " + e.message;
+      }
+    });
+
+    document.getElementById("emailLogin").addEventListener("click", async () => {
+      try {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        await signInWithEmailAndPassword(auth, email, password);
+        window.location.href = "home.html";
+      } catch (e) {
+        status.textContent = "Erro no login: " + e.message;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        console.log("Usuário logado:", user.email);
+      }
+    });
+  </script>
+
+
+</div>
+</body>
+</html>

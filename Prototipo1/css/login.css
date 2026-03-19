@@ -1,0 +1,30 @@
+body{
+        margin: 0%;
+        padding: 0%;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-color: #9f8a2eb0;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        background-image: url("../img/fundo.jpg");
+        
+    }
+
+    #container{
+        background-color: #9f8a2ec9;
+        margin: 5% 10%;
+        padding: 20px;
+        border-radius: 10px #403D03;
+        
+     }
+
+    #card{
+        background-color: #403D03;
+    }
+
+    button{
+       margin: 10px;
+    padding: 9px;
+    border-radius:0 10px 0 10px ;  
+    }
